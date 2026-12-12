@@ -1,4 +1,4 @@
-# Put this file at .github/workflows/build-apk.yml and put the game's .html file in the repo root.
+# Put this file at .github/workflows/build-apk.yml and put the game's .html file anywhere in the repo.
 name: Build APK
 
 on:
@@ -23,7 +23,7 @@ jobs:
 
       - name: Prepare web app
         run: |
-          HTML=$(ls *.html | head -1)
+          HTML=$(find . -name '*.html' -not -path './www/*' -not -path './node_modules/*' | head -1)
           mkdir -p www/libs
           cp "$HTML" www/index.html
           # the game loads three.js, cannon and firebase from CDNs: bundle them so the app works offline
